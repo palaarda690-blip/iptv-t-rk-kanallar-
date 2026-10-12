@@ -1,259 +1,636 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="dark scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#17121f">
-<title>Tınla</title>
-<style>
-:root{--bg:#17121f;--sf:#241b30;--sf2:#32263f;--tx:#f3ece4;--mu:#a99bb8;--ac:#f2b84b;box-sizing:border-box}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
-header{padding:14px 16px 8px}
-h1{margin:0 0 10px;font-size:26px;font-weight:800;letter-spacing:-.5px}
-.sb{display:flex;gap:8px}
-.sb input{flex:1;min-width:0;background:var(--sf);border:1px solid transparent;color:var(--tx);border-radius:24px;padding:11px 16px;font-size:16px;outline:none}
-.sb input:focus{border-color:var(--ac)}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.go{background:var(--ac);color:#2a1d00;border-radius:24px;padding:0 18px;font-weight:700}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;background:var(--sf);border-radius:18px;padding:7px 14px;color:var(--mu)}
-.chip.on{background:var(--tx);color:var(--bg);font-weight:600}
-main{flex:1;overflow-y:auto;padding:4px 8px 190px}
-.msg{color:var(--mu);text-align:center;padding:48px 24px}
-.row{display:flex;align-items:center;gap:12px;padding:8px;border-radius:10px;width:100%;text-align:left}
-.row:active,.row.cur{background:var(--sf)}
-.row img,.ph{width:50px;height:50px;border-radius:6px;object-fit:cover;background:var(--sf2);flex:none}
-.meta{flex:1;min-width:0}
-.t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row.cur .t{color:var(--ac);font-weight:600}
-.a{color:var(--mu);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fav{font-size:20px;padding:6px 8px;color:var(--mu)}
-.fav.on{color:var(--ac)}
-#bar{position:fixed;left:0;right:0;bottom:0;background:var(--sf);padding:10px 14px calc(8px + env(safe-area-inset-bottom,0px));border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.4)}
-#bar .top{display:flex;align-items:center;gap:12px}
-#bar img,#bar .ph{width:46px;height:46px}
-.ctl{display:flex;align-items:center;gap:2px}
-.ctl button{font-size:22px;padding:8px 10px}
-.ctl .pp{background:var(--ac);color:#2a1d00;border-radius:50%;width:46px;height:46px;padding:0;font-size:20px}
-input[type=range]{width:100%;accent-color:var(--ac);margin:6px 0 0}
-.tm{display:flex;justify-content:space-between;color:var(--mu);font-size:12px}
-#yt{position:fixed;right:10px;bottom:170px;width:200px;height:113px;border-radius:10px;overflow:hidden;background:#000;display:none;z-index:5}
-#set{position:fixed;inset:0;background:rgba(10,6,16,.8);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
-#set .box{background:var(--sf);border-radius:16px;padding:18px;width:100%;max-width:420px}
-#set p{color:var(--mu);font-size:13px;margin:6px 0 12px}
-#set input{width:100%;background:var(--bg);border:1px solid var(--sf2);color:var(--tx);border-radius:10px;padding:10px;font-size:15px}
-#set .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
-.hd{display:flex;justify-content:space-between;align-items:center}
-.gear{font-size:22px;color:var(--mu);padding:4px 8px}
-@media (prefers-reduced-motion:no-preference){.row{transition:background .15s}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nostalji FM - Türkiye'nin En İyi Dijital Radyosu</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Montserrat & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Caster.fm Widget Script -->
+    <script src="https://cdn.cloud.caster.fm//widgets/embed.js"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gold: '#FFD700',
+                            amber: '#F59E0B',
+                            purple: '#6C2BDD',
+                            dark: '#0B0F19',
+                            card: '#111827',
+                            accent: '#8B5CF6',
+                            neon: '#06B6D4'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Glassmorphism Effects */
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .glass-player {
+            background: rgba(11, 15, 25, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(108, 43, 221, 0.4);
+        }
+
+        /* Equalizer Animation Bars */
+        .eq-bar {
+            width: 3px;
+            background: linear-gradient(to top, #6C2BDD, #F59E0B);
+            border-radius: 3px;
+            animation: bounce 1s ease-in-out infinite alternate;
+        }
+        .eq-bar:nth-child(1) { height: 16px; animation-delay: 0.1s; }
+        .eq-bar:nth-child(2) { height: 26px; animation-delay: 0.3s; }
+        .eq-bar:nth-child(3) { height: 12px; animation-delay: 0.2s; }
+        .eq-bar:nth-child(4) { height: 22px; animation-delay: 0.4s; }
+        .eq-bar:nth-child(5) { height: 18px; animation-delay: 0.15s; }
+
+        @keyframes bounce {
+            100% { height: 4px; }
+        }
+
+        /* Custom Caster Embed Styling */
+        .cstrEmbed {
+            width: 100% !important;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .cstrEmbed iframe {
+            border-radius: 12px !important;
+            box-shadow: 0 8px 32px rgba(108, 43, 221, 0.25) !important;
+            max-width: 100% !important;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6C2BDD;
+        }
+    </style>
 </head>
-<body>
-<div id="err" style="display:none;position:fixed;top:0;left:0;right:0;z-index:99;background:#7a1f2b;color:#fff;padding:10px 14px;font-size:13px"></div>
-<script>window.onerror=function(m,s,l){var e=document.getElementById("err");if(e){e.style.display="block";e.textContent="Hata: "+m+" (satır "+l+")"}};</script>
-<header>
-  <div class="hd"><h1>Tınla</h1><button class="gear" id="gear" aria-label="Ayarlar">⚙</button></div>
-  <form class="sb" id="f"><input id="q" type="search" placeholder="Şarkı, sanatçı veya albüm ara" enterkeyhint="search" autocomplete="off"><button class="go" type="submit">Ara</button></form>
-</header>
-<div class="chips" id="chips"></div>
-<main id="list"><div class="msg">Bir şarkı ara ya da yukarıdan bir tür seç.</div></main>
+<body class="bg-[#0B0F19] text-gray-100 font-sans antialiased selection:bg-brand-purple selection:text-white pb-32">
 
-<div id="yt"><div id="ytp"></div></div>
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed top-0 left-0 w-full z-40 transition-all duration-300 glass-panel" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-purple to-brand-amber flex items-center justify-center text-white font-black text-xl shadow-lg shadow-brand-purple/30 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid font-bold fa-radio"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-black text-xl tracking-wider text-white block leading-none">NOSTALJİ <span class="text-brand-amber">FM</span></span>
+                        <span class="text-[10px] text-gray-400 font-medium tracking-widest uppercase">7/24 Dijital Yayın</span>
+                    </div>
+                </a>
 
-<div id="bar">
-  <div class="top">
-    <div class="ph" id="art"></div>
-    <div class="meta"><div class="t" id="bt">Çalan şarkı yok</div><div class="a" id="ba">Listeden bir şarkı seç</div></div>
-    <div class="ctl">
-      <button id="prev" aria-label="Önceki">⏮</button>
-      <button class="pp" id="pp" aria-label="Oynat veya duraklat">▶</button>
-      <button id="next" aria-label="Sonraki">⏭</button>
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#hero" class="text-sm font-medium text-brand-amber transition-colors hover:text-brand-gold">Ana Sayfa</a>
+                    <a href="#canli-player" class="text-sm font-medium text-gray-300 hover:text-brand-amber transition-colors">Canlı Player</a>
+                    <a href="#yayinakisi" class="text-sm font-medium text-gray-300 hover:text-brand-amber transition-colors">Yayın Akışı</a>
+                    <a href="#programlar" class="text-sm font-medium text-gray-300 hover:text-brand-amber transition-colors">Yayıncılar</a>
+                    <a href="#iletisim" class="text-sm font-medium text-gray-300 hover:text-brand-amber transition-colors">İletişim</a>
+                </nav>
+
+                <!-- Header Actions & Live Badge -->
+                <div class="hidden sm:flex items-center gap-4">
+                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-500 text-xs font-semibold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                        <span class="w-2 h-2 rounded-full bg-red-500 -ml-4"></span>
+                        CANLI YAYINDA
+                    </div>
+                    <button onclick="openModal()" class="px-4 py-2 text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-brand-purple to-indigo-600 hover:opacity-90 rounded-xl shadow-lg shadow-brand-purple/25 transition-all hover:scale-105 active:scale-95 flex items-center gap-2">
+                        <i class="fa-solid fa-compact-disc text-sm"></i> İstek Gönder
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-gray-300 hover:text-white p-2 rounded-lg focus:outline-none">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden glass-panel border-t border-gray-800 px-4 pt-3 pb-6 space-y-3">
+            <a href="#hero" class="block py-2 text-base font-medium text-brand-amber">Ana Sayfa</a>
+            <a href="#canli-player" class="block py-2 text-base font-medium text-gray-300">Canlı Player</a>
+            <a href="#yayinakisi" class="block py-2 text-base font-medium text-gray-300">Yayın Akışı</a>
+            <a href="#programlar" class="block py-2 text-base font-medium text-gray-300">Yayıncılar</a>
+            <a href="#iletisim" class="block py-2 text-base font-medium text-gray-300">İletişim</a>
+            <div class="pt-2">
+                <button onclick="openModal()" class="w-full py-3 text-sm font-bold uppercase text-white bg-gradient-to-r from-brand-purple to-indigo-600 rounded-xl shadow-md flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-compact-disc"></i> İstek Parça Gönder
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative pt-32 pb-16 md:pt-40 md:pb-24 overflow-hidden flex items-center justify-center min-h-[85vh]">
+        <!-- Background Ambient Lights & Shapes -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-purple/20 rounded-full blur-[140px] pointer-events-none"></div>
+        <div class="absolute bottom-10 left-10 w-[300px] h-[300px] bg-brand-amber/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-brand-purple/40 text-brand-amber text-xs font-semibold tracking-wide uppercase">
+                        <i class="fa-solid fa-wifi text-sm animate-pulse text-brand-purple"></i>
+                        <span>Web & Mobil Dijital Yayın</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-white">
+                        Kesintisiz Canlı <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-amber via-brand-gold to-brand-purple">Dijital Radyo</span> Deneyimi
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        Unutulmayan plak kayıtları, 80'ler ve 90'ların eskimeyen nostalji ve arabesk klasikleri yüksek kaliteli ses akışıyla 7 gün 24 saat yayında!
+                    </p>
+
+                    <!-- Hero Player Container (Caster.fm Embed Integrated) -->
+                    <div id="canli-player" class="pt-2">
+                        <div class="glass-panel p-5 rounded-2xl border border-brand-purple/40 shadow-2xl relative overflow-hidden max-w-xl mx-auto lg:mx-0">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-red-500 animate-ping"></span>
+                                    <span class="text-xs font-bold text-white uppercase tracking-wider">CANLI SES AKIŞI</span>
+                                </div>
+                                <div class="flex gap-1 h-4 items-end">
+                                    <div class="eq-bar"></div>
+                                    <div class="eq-bar"></div>
+                                    <div class="eq-bar"></div>
+                                    <div class="eq-bar"></div>
+                                    <div class="eq-bar"></div>
+                                </div>
+                            </div>
+
+                            <!-- CASTER.FM EMBED WIDGET HERE -->
+                            <div class="cstrEmbed" data-type="newStreamPlayer" data-publicToken="cb256563-1485-4cd0-96ce-8fb1e84d1216" data-theme="light" data-color="6C2BDD" data-channelId="" data-rendered="false">
+                                <a href="https://www.caster.fm">Shoutcast Hosting</a> 
+                                <a href="https://www.caster.fm">Stream Hosting</a> 
+                                <a href="https://www.caster.fm">Radio Server Hosting</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <button onclick="openModal()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-brand-purple to-indigo-600 text-white font-extrabold text-base uppercase tracking-wider shadow-xl shadow-brand-purple/30 hover:shadow-brand-purple/50 hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-paper-plane text-brand-amber"></i>
+                            İstek Parça Gönder
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Hero DJ / Vinyl Visual -->
+                <div class="lg:col-span-5 flex justify-center relative">
+                    <div class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
+                        <!-- Vinyl Outer Glow -->
+                        <div class="absolute inset-0 rounded-full bg-gradient-to-r from-brand-purple to-brand-amber blur-3xl opacity-25 animate-pulse"></div>
+                        
+                        <!-- Vinyl Disc Container -->
+                        <div class="relative w-full h-full rounded-full bg-neutral-900 border-8 border-neutral-800 shadow-2xl flex items-center justify-center overflow-hidden">
+                            <!-- Grooves Effect -->
+                            <div class="absolute inset-2 rounded-full border border-neutral-700/40"></div>
+                            <div class="absolute inset-6 rounded-full border border-neutral-700/30"></div>
+                            <div class="absolute inset-10 rounded-full border border-neutral-700/20"></div>
+                            <div class="absolute inset-16 rounded-full border border-neutral-700/20"></div>
+                            
+                            <!-- Vinyl Center Label -->
+                            <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-tr from-brand-purple via-indigo-600 to-brand-amber p-1 flex items-center justify-center shadow-inner">
+                                <div class="w-full h-full rounded-full bg-gray-950 flex flex-col items-center justify-center text-center p-2 relative">
+                                    <div class="w-4 h-4 rounded-full bg-neutral-200 border-2 border-gray-950 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20"></div>
+                                    <i class="fa-solid fa-compact-disc text-3xl text-brand-amber mb-1 opacity-80 animate-spin" style="animation-duration: 8s;"></i>
+                                    <span class="text-[10px] font-black text-white tracking-widest uppercase">NOSTALJİ FM</span>
+                                    <span class="text-[8px] text-gray-400">DİJİTAL RADYO</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- On-Air Badge Overlay -->
+                        <div class="absolute -bottom-2 -right-2 glass-panel border border-brand-purple/50 rounded-2xl p-4 shadow-xl flex items-center gap-3">
+                            <div class="w-3 h-3 rounded-full bg-red-500 animate-ping"></div>
+                            <div>
+                                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">ŞU AN CANLI</p>
+                                <p class="text-sm font-bold text-white">Arabesk Klasikler & Nostalji</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BROADCAST SCHEDULE SECTION -->
+    <section id="yayinakisi" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-xs font-bold text-brand-amber uppercase tracking-widest mb-2">GÜNLÜK PROGRAM</h2>
+                <h3 class="font-display text-3xl sm:text-4xl font-black text-white">Yayın Akışı</h3>
+                <p class="text-gray-400 text-sm mt-3">En sevdiğiniz programcıların yayın saatlerini kaçırmayın.</p>
+            </div>
+
+            <!-- Schedule Timetable Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Program Card 1 -->
+                <div class="glass-panel rounded-2xl p-6 relative overflow-hidden border border-brand-purple/50 shadow-lg shadow-brand-purple/10 group">
+                    <div class="absolute top-0 right-0 bg-gradient-to-l from-brand-purple to-indigo-600 text-white font-black text-[10px] px-3 py-1 rounded-bl-xl uppercase tracking-wider">
+                        ŞU AN CANLI
+                    </div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop" class="w-14 h-14 rounded-xl object-cover border-2 border-brand-purple" alt="Arda">
+                        <div>
+                            <span class="text-xs font-bold text-brand-amber">12:00 - 15:00</span>
+                            <h4 class="text-lg font-bold text-white group-hover:text-brand-amber transition-colors">Arda ile Arabesk Show</h4>
+                            <p class="text-xs text-gray-400">Sunucu: Arda Yılmaz</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-300 line-clamp-2">Günün ortasında dertlere ortak olan en damar arabesk parçalar ve canlı mesaj bağlantıları.</p>
+                </div>
+
+                <!-- Program Card 2 -->
+                <div class="glass-panel rounded-2xl p-6 relative overflow-hidden border border-white/5 hover:border-brand-purple/40 transition-all group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop" class="w-14 h-14 rounded-xl object-cover border border-gray-700" alt="Selim">
+                        <div>
+                            <span class="text-xs font-bold text-gray-400">15:00 - 18:00</span>
+                            <h4 class="text-lg font-bold text-white group-hover:text-brand-amber transition-colors">Nostalji Rüzgarı</h4>
+                            <p class="text-xs text-gray-400">Sunucu: Selim Kaya</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-400 line-clamp-2">70'ler, 80'ler ve 90'ların unutulmaz yeşilçam şarkıları ve taş plak kayıtları ile yolculuk.</p>
+                </div>
+
+                <!-- Program Card 3 -->
+                <div class="glass-panel rounded-2xl p-6 relative overflow-hidden border border-white/5 hover:border-brand-purple/40 transition-all group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop" class="w-14 h-14 rounded-xl object-cover border border-gray-700" alt="Zeynep">
+                        <div>
+                            <span class="text-xs font-bold text-gray-400">18:00 - 21:00</span>
+                            <h4 class="text-lg font-bold text-white group-hover:text-brand-amber transition-colors">Akşam Sefası</h4>
+                            <p class="text-xs text-gray-400">Sunucu: Zeynep Demir</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-400 line-clamp-2">İş çıkışında içinizi ısıtacak Türk Sanat Müziği ve hafif nostalji eserleri.</p>
+                </div>
+
+                <!-- Program Card 4 -->
+                <div class="glass-panel rounded-2xl p-6 relative overflow-hidden border border-white/5 hover:border-brand-purple/40 transition-all group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop" class="w-14 h-14 rounded-xl object-cover border border-gray-700" alt="Murat">
+                        <div>
+                            <span class="text-xs font-bold text-gray-400">21:00 - 00:00</span>
+                            <h4 class="text-lg font-bold text-white group-hover:text-brand-amber transition-colors">Gece Postası</h4>
+                            <p class="text-xs text-gray-400">Sunucu: Murat Can</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-400 line-clamp-2">Geceye özel dinleyici mektupları, şiirler ve unutulmayan sevdalar.</p>
+                </div>
+
+                <!-- Program Card 5 -->
+                <div class="glass-panel rounded-2xl p-6 relative overflow-hidden border border-white/5 hover:border-brand-purple/40 transition-all group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-14 h-14 rounded-xl bg-gray-800 flex items-center justify-center text-brand-amber text-2xl font-black">
+                            <i class="fa-solid fa-moon"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-gray-400">00:00 - 06:00</span>
+                            <h4 class="text-lg font-bold text-white group-hover:text-brand-amber transition-colors">Gece Nöbeti</h4>
+                            <p class="text-xs text-gray-400">Kesintisiz Müzik</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-400 line-clamp-2">Sabaha kadar en sevilen dijital arşiv şarkılarının reklamsız yayını.</p>
+                </div>
+
+                <!-- Program Card 6 -->
+                <div class="glass-panel rounded-2xl p-6 relative overflow-hidden border border-white/5 hover:border-brand-purple/40 transition-all group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-14 h-14 rounded-xl bg-gray-800 flex items-center justify-center text-brand-amber text-2xl font-black">
+                            <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-gray-400">06:00 - 09:00</span>
+                            <h4 class="text-lg font-bold text-white group-hover:text-brand-amber transition-colors">Sabah Neşesi</h4>
+                            <p class="text-xs text-gray-400">Güne Başlarken</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-400 line-clamp-2">Güne pozitif bir başlangıç için hareketli nostaljik eserler.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAMS / DJS SECTION -->
+    <section id="programlar" class="py-20 bg-gray-950/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold text-brand-amber uppercase tracking-widest mb-2">YAYIN EKİBİMİZ</h2>
+                <h3 class="font-display text-3xl sm:text-4xl font-black text-white">Programcılarımız</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- DJ 1 -->
+                <div class="glass-panel rounded-2xl p-5 text-center group hover:-translate-y-2 transition-all duration-300">
+                    <div class="relative mb-4 mx-auto w-32 h-32 rounded-full overflow-hidden border-2 border-brand-purple">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Arda Yılmaz">
+                    </div>
+                    <h4 class="text-lg font-bold text-white">Arda Yılmaz</h4>
+                    <p class="text-xs text-brand-amber font-medium mb-2">Arabesk Show</p>
+                    <p class="text-xs text-gray-400 mb-4">15 yıllık radyo deneyimi ile arabesk ve damar şarkıların adresi.</p>
+                </div>
+
+                <!-- DJ 2 -->
+                <div class="glass-panel rounded-2xl p-5 text-center group hover:-translate-y-2 transition-all duration-300">
+                    <div class="relative mb-4 mx-auto w-32 h-32 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-brand-purple transition-colors">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Selim Kaya">
+                    </div>
+                    <h4 class="text-lg font-bold text-white">Selim Kaya</h4>
+                    <p class="text-xs text-brand-amber font-medium mb-2">Nostalji Rüzgarı</p>
+                    <p class="text-xs text-gray-400 mb-4">Plak arşivcisi, 80'ler ve 90'lar nostalji tutkunu yayıncı.</p>
+                </div>
+
+                <!-- DJ 3 -->
+                <div class="glass-panel rounded-2xl p-5 text-center group hover:-translate-y-2 transition-all duration-300">
+                    <div class="relative mb-4 mx-auto w-32 h-32 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-brand-purple transition-colors">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Zeynep Demir">
+                    </div>
+                    <h4 class="text-lg font-bold text-white">Zeynep Demir</h4>
+                    <p class="text-xs text-brand-amber font-medium mb-2">Akşam Sefası</p>
+                    <p class="text-xs text-gray-400 mb-4">Türk Sanat Müziği ve huzur dolu akşam sohbetlerinin adresi.</p>
+                </div>
+
+                <!-- DJ 4 -->
+                <div class="glass-panel rounded-2xl p-5 text-center group hover:-translate-y-2 transition-all duration-300">
+                    <div class="relative mb-4 mx-auto w-32 h-32 rounded-full overflow-hidden border-2 border-gray-700 group-hover:border-brand-purple transition-colors">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Murat Can">
+                    </div>
+                    <h4 class="text-lg font-bold text-white">Murat Can</h4>
+                    <p class="text-xs text-brand-amber font-medium mb-2">Gece Postası</p>
+                    <p class="text-xs text-gray-400 mb-4">Şiirler ve geceye özel duygu yüklü parçalarla sizlerle.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="iletisim" class="py-20 bg-gray-950/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Contact Info -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <h2 class="text-xs font-bold text-brand-amber uppercase tracking-widest mb-2">BİZE ULAŞIN</h2>
+                        <h3 class="font-display text-3xl font-black text-white">Stüdyo İletişim</h3>
+                        <p class="text-gray-400 text-sm mt-2">Reklam, yayın sponsorlukları ve mesajlarınız için bize ulaşabilirsiniz.</p>
+                    </div>
+
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-brand-purple/10 border border-brand-purple/20 flex items-center justify-center text-brand-purple shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Stüdyo Adresi</h4>
+                                <p class="text-xs text-gray-400">Nispetiye Mah. Radyo Sokak No:12, Beşiktaş / İstanbul</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-brand-purple/10 border border-brand-purple/20 flex items-center justify-center text-brand-purple shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Canlı Yayın İletişim & WhatsApp</h4>
+                                <p class="text-xs text-gray-400">+90 (532) 000 00 00</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-brand-purple/10 border border-brand-purple/20 flex items-center justify-center text-brand-purple shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">E-Posta</h4>
+                                <p class="text-xs text-gray-400">iletisim@nostaljifm.com.tr</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-7">
+                    <form onsubmit="handleContactSubmit(event)" class="glass-panel p-8 rounded-2xl space-y-4 border border-brand-purple/20">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">Adınız Soyadınız</label>
+                                <input type="text" required class="w-full bg-gray-900/80 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-purple transition-colors" placeholder="Ahmet Yılmaz">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 mb-1">E-Posta Adresiniz</label>
+                                <input type="email" required class="w-full bg-gray-900/80 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-purple transition-colors" placeholder="ahmet@example.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1">Konu</label>
+                            <input type="text" required class="w-full bg-gray-900/80 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-purple transition-colors" placeholder="Sponsorluk / Görüş">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1">Mesajınız</label>
+                            <textarea rows="4" required class="w-full bg-gray-900/80 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-purple transition-colors" placeholder="Mesajınızı buraya yazınız..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-brand-purple to-indigo-600 text-white font-bold text-sm uppercase rounded-xl hover:opacity-95 transition-opacity shadow-lg shadow-brand-purple/20">
+                            Mesaj Gönder
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-8 border-t border-gray-800 text-center text-xs text-gray-500">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>© 2026 Nostalji FM - Tüm Hakları Saklıdır. Dijital Canlı Radyo Portalı.</p>
+        </div>
+    </footer>
+
+    <!-- STICKY BOTTOM AUDIO PLAYER BAR (Caster.fm Embed Integrated) -->
+    <div class="fixed bottom-0 left-0 w-full z-50 glass-player px-4 py-3">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+            
+            <!-- Station Info Badge -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-purple to-brand-amber flex items-center justify-center text-white shrink-0 font-black">
+                    <i class="fa-solid fa-radio"></i>
+                </div>
+                <div class="min-w-0">
+                    <h5 class="text-xs sm:text-sm font-bold text-white truncate">Nostalji FM - CANLI YAYIN</h5>
+                    <p class="text-[10px] sm:text-xs text-brand-amber truncate">7/24 Kesintisiz Dijital Ses Akışı</p>
+                </div>
+            </div>
+
+            <!-- Sticky Player Container -->
+            <div class="w-full md:w-auto flex-1 max-w-md">
+                <div class="cstrEmbed" data-type="newStreamPlayer" data-publicToken="cb256563-1485-4cd0-96ce-8fb1e84d1216" data-theme="light" data-color="6C2BDD" data-channelId="" data-rendered="false">
+                    <a href="https://www.caster.fm">Shoutcast Hosting</a> 
+                    <a href="https://www.caster.fm">Stream Hosting</a> 
+                    <a href="https://www.caster.fm">Radio Server Hosting</a>
+                </div>
+            </div>
+
+            <!-- Quick Request CTA -->
+            <button onclick="openModal()" class="px-4 py-2 rounded-xl bg-brand-purple/20 border border-brand-purple/50 text-brand-amber text-xs font-bold hover:bg-brand-purple hover:text-white transition-colors shrink-0">
+                <i class="fa-solid fa-paper-plane mr-1"></i> İstek Parça
+            </button>
+
+        </div>
     </div>
-  </div>
-  <input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="İlerleme">
-  <div class="tm"><span id="cur">0:00</span><span id="dur">0:00</span></div>
-</div>
 
-<div id="set">
-  <div class="box">
-    <strong>Ayarlar</strong>
-    <p>Anahtarsız modda şarkıların 30 saniyelik önizlemesi çalar. Tam şarkılar için ücretsiz anahtar al: console.cloud.google.com adresinde proje aç, "YouTube Data API v3"ü etkinleştir, Kimlik Bilgileri bölümünden "API anahtarı" oluşturup buraya yapıştır. Anahtarı boş bırakırsan önizleme moduna döner.</p>
-    <input id="key" placeholder="YouTube API anahtarı (isteğe bağlı)" autocomplete="off">
-    <div class="acts"><button class="chip" id="cx">Kapat</button><button class="chip on" id="sv">Kaydet</button></div>
-  </div>
-</div>
+    <!-- SONG REQUEST MODAL -->
+    <div id="requestModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="glass-panel w-full max-w-md mx-4 p-6 sm:p-8 rounded-2xl border border-brand-purple/40 shadow-2xl relative transform scale-95 transition-transform duration-300" id="modalCard">
+            
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white p-2">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
 
-<script>
-(function(){
-"use strict";
-var $=function(i){return document.getElementById(i)};
-var store={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-var CH=[
- {n:"Favorilerim",fav:1},
- {n:"Türkçe Pop",q:"türkçe pop",c:"TR"},
- {n:"Türkçe Rap",q:"türkçe rap",c:"TR"},
- {n:"Arabesk",q:"arabesk",c:"TR"},
- {n:"Türk Rock",q:"türkçe rock",c:"TR"},
- {n:"Yabancı Pop",q:"pop hits",c:"US"},
- {n:"Hip-Hop",q:"hip hop",c:"US"},
- {n:"Rock",q:"rock classics",c:"US"},
- {n:"Dance",q:"dance electronic",c:"US"}
-];
-var items=[],idx=-1,favs=store.get("favs",[]),key=store.get("ytkey",""),audio=new Audio(),yt=null,ytReady=false,ytTimer=null,playing=false;
-audio.preload="auto";
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-full bg-brand-purple/20 text-brand-purple flex items-center justify-center mx-auto mb-3 text-xl">
+                    <i class="fa-solid fa-compact-disc"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold text-white">Canlı Yayın İstek Hattı</h3>
+                <p class="text-xs text-gray-400 mt-1">Şarkınızı ve mesajınızı stüdyomuza iletin.</p>
+            </div>
 
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
-function msg(t){$("list").innerHTML='<div class="msg">'+esc(t)+'</div>'}
+            <form onsubmit="handleRequestSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Adınız / Rumuzunuz</label>
+                    <input type="text" id="reqName" required class="w-full bg-gray-900/90 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-purple" placeholder="Örn: Ahmet Can">
+                </div>
 
-/* chips */
-CH.forEach(function(c,i){
- var b=document.createElement("button");b.className="chip";b.textContent=c.n;
- b.onclick=function(){
-  [].forEach.call($("chips").children,function(x){x.classList.remove("on")});b.classList.add("on");
-  if(c.fav){items=favs.slice();render(items.length?"":"Henüz favori şarkın yok. Şarkıların yanındaki ♥ simgesine dokun.")}
-  else search(c.q,c.c)
- };
- $("chips").appendChild(b);
-});
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Sanatçı & Şarkı Adı</label>
+                    <input type="text" id="reqSong" required class="w-full bg-gray-900/90 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-purple" placeholder="Örn: Müslüm Gürses - Seni Yazdım">
+                </div>
 
-/* search */
-$("f").addEventListener("submit",function(e){e.preventDefault();var v=$("q").value.trim();if(v){document.activeElement&&document.activeElement.blur();search(v,"TR")}});
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Yayın Mesajınız (Opsiyonel)</label>
+                    <textarea id="reqMessage" rows="3" class="w-full bg-gray-900/90 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-purple" placeholder="Yayıncılarımıza iletmek istediğiniz mesaj..."></textarea>
+                </div>
 
-function search(term,country){
- msg("Aranıyor…");
- var p=key?ytSearch(term):itSearch(term,country);
- p.then(function(r){items=r;render(r.length?"":"Sonuç bulunamadı. Başka bir arama dene.")})
-  .catch(function(err){msg(key?"YouTube araması başarısız oldu: "+(err&&err.name==="TypeError"?"uygulama internete bağlanamıyor (APK'da internet izni kapalı olabilir).":(err&&err.message?err.message:"bilinmeyen hata")+" — Ayarlar'dan anahtarı kontrol et."):"Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.")});
-}
-function itSearch(term,country){
- var u="https://itunes.apple.com/search?media=music&entity=song&limit=40&country="+country+"&term="+encodeURIComponent(term);
- return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-  return (d.results||[]).filter(function(x){return x.previewUrl}).map(function(x){
-   return{id:"it"+x.trackId,title:x.trackName,artist:x.artistName,art:(x.artworkUrl100||"").replace("100x100","200x200"),src:x.previewUrl,type:"it"}
-  })
- });
-}
-function ytSearch(term){
- var u="https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&videoEmbeddable=true&maxResults=30&q="+encodeURIComponent(term)+"&key="+encodeURIComponent(key);
- return fetch(u).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(d.error)throw new Error(d.error.message||"bilinmeyen hata");if(!r.ok)throw new Error("HTTP "+r.status);return d})}).then(function(d){
-  return (d.items||[]).map(function(x){var s=x.snippet;
-   return{id:"yt"+x.id.videoId,vid:x.id.videoId,title:s.title,artist:s.channelTitle.replace(/ - Topic$/,""),art:(s.thumbnails.medium||s.thumbnails.default||{}).url,type:"yt"}
-  })
- });
-}
+                <button type="submit" class="w-full py-3 bg-gradient-to-r from-brand-purple to-indigo-600 text-white font-bold text-sm uppercase rounded-xl hover:opacity-95 transition-opacity shadow-lg shadow-brand-purple/20">
+                    İsteği Gönder
+                </button>
+            </form>
+        </div>
+    </div>
 
-/* render */
-function isFav(id){return favs.some(function(f){return f.id===id})}
-function render(empty){
- var L=$("list");
- if(!items.length){msg(empty||"");return}
- L.innerHTML="";
- items.forEach(function(s,i){
-  var r=document.createElement("div");r.className="row"+(i===idx?" cur":"");r.setAttribute("role","button");r.tabIndex=0;
-  r.innerHTML=(s.art?'<img loading="lazy" alt="" src="'+esc(s.art)+'">':'<div class="ph"></div>')+
-   '<div class="meta"><div class="t">'+esc(s.title)+'</div><div class="a">'+esc(s.artist)+'</div></div>';
-  var h=document.createElement("button");h.className="fav"+(isFav(s.id)?" on":"");h.textContent="♥";h.setAttribute("aria-label","Favorilere ekle");
-  h.onclick=function(e){e.stopPropagation();toggleFav(s);h.classList.toggle("on",isFav(s.id))};
-  r.appendChild(h);
-  r.onclick=function(){play(i)};
-  r.onkeydown=function(e){if(e.key==="Enter")play(i)};
-  L.appendChild(r);
- });
-}
-function toggleFav(s){
- if(isFav(s.id))favs=favs.filter(function(f){return f.id!==s.id});else favs.push(s);
- store.set("favs",favs);
-}
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed top-24 right-4 z-50 glass-panel border border-brand-purple/50 p-4 rounded-xl shadow-xl flex items-center gap-3 transform translate-x-full transition-transform duration-300">
+        <i class="fa-solid fa-circle-check text-brand-amber text-xl"></i>
+        <div>
+            <h6 class="text-xs font-bold text-white">Başarılı!</h6>
+            <p class="text-xs text-gray-300" id="toastMessage">İstek parçanız yayın stüdyosuna iletildi.</p>
+        </div>
+    </div>
 
-/* playback */
-function stopAll(){audio.pause();if(yt&&ytReady){try{yt.stopVideo()}catch(e){}}clearInterval(ytTimer)}
-function play(i){
- if(i<0||i>=items.length)return;
- idx=i;var s=items[i];stopAll();
- $("bt").textContent=s.title;$("ba").textContent=s.artist;
- var a=$("art");if(a.tagName!=="IMG"){var im=document.createElement("img");im.id="art";im.alt="";a.replaceWith(im)}
- $("art").src=s.art||"";
- if("mediaSession" in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:s.artist,artwork:s.art?[{src:s.art}]:[]})}catch(e){}}
- [].forEach.call($("list").children,function(r,k){r.classList&&r.classList.toggle("cur",k===idx)});
- if(s.type==="it"){
-  $("yt").style.display="none";
-  audio.src=s.src;
-  audio.play().then(function(){setPP(true)}).catch(function(){setPP(false)});
- }else{
-  $("yt").style.display="block";
-  loadYT(function(){yt.loadVideoById(s.vid);setPP(true);startTimer()});
- }
-}
-function setPP(on){playing=on;$("pp").textContent=on?"⏸":"▶"}
-function toggle(){
- if(idx<0)return;
- var s=items[idx];
- if(s.type==="it"){if(audio.paused){audio.play();setPP(true)}else{audio.pause();setPP(false)}}
- else if(yt&&ytReady){if(playing){yt.pauseVideo();setPP(false)}else{yt.playVideo();setPP(true)}}
-}
-function step(d){if(!items.length)return;var n=idx+d;if(n<0)n=items.length-1;if(n>=items.length)n=0;play(n)}
-$("pp").onclick=toggle;$("next").onclick=function(){step(1)};$("prev").onclick=function(){
- if(idx>=0&&items[idx].type==="it"&&audio.currentTime>3){audio.currentTime=0}else step(-1)};
-audio.addEventListener("ended",function(){step(1)});
-audio.addEventListener("error",function(){if(idx>=0&&items[idx].type==="it"){setPP(false);$("ba").textContent="Bu şarkı çalınamadı, sonrakine geçiliyor…";setTimeout(function(){step(1)},1200)}});
-audio.addEventListener("timeupdate",function(){if(items[idx]&&items[idx].type==="it")ui(audio.currentTime,audio.duration)});
-var seeking=false;
-$("seek").addEventListener("input",function(){seeking=true});
-$("seek").addEventListener("change",function(){
- var v=parseFloat(this.value)/100;seeking=false;if(idx<0)return;
- if(items[idx].type==="it"){if(audio.duration)audio.currentTime=v*audio.duration}
- else if(yt&&ytReady){yt.seekTo(v*yt.getDuration(),true)}
-});
-function ui(c,d){
- if(seeking)return;
- $("cur").textContent=fmt(c);$("dur").textContent=fmt(d);
- $("seek").value=d>0?(c/d*100):0;
-}
-if("mediaSession" in navigator){
- try{
-  navigator.mediaSession.setActionHandler("play",toggle);navigator.mediaSession.setActionHandler("pause",toggle);
-  navigator.mediaSession.setActionHandler("nexttrack",function(){step(1)});navigator.mediaSession.setActionHandler("previoustrack",function(){step(-1)});
- }catch(e){}
-}
+    <script>
+        // Request Modal Controls
+        const requestModal = document.getElementById('requestModal');
+        const modalCard = document.getElementById('modalCard');
 
-/* YouTube resmi oynatıcı */
-function loadYT(cb){
- if(yt&&ytReady){cb();return}
- if(window.YT&&window.YT.Player){mk(cb);return}
- var t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";
- t.onerror=function(){$("ba").textContent="YouTube oynatıcısı yüklenemedi."};
- document.head.appendChild(t);
- window.onYouTubeIframeAPIReady=function(){mk(cb)};
-}
-function mk(cb){
- yt=new YT.Player("ytp",{width:"200",height:"113",playerVars:(function(){var v={playsinline:1,controls:0,rel:0,modestbranding:1};if(/^https?:/.test(location.protocol))v.origin=location.origin;return v})(),events:{
-  onReady:function(){ytReady=true;cb()},
-  onStateChange:function(e){
-   if(e.data===0)step(1);
-   if(e.data===1){setPP(true);startTimer()}
-   if(e.data===2)setPP(false);
-  },
-  onError:function(e){var c=e&&e.data;if(c===153||c===152||c===150||c===101){var s=items[idx];$("ba").innerHTML='Oynatıcı bu adreste açılamadı (hata '+c+'). <a href="https://www.youtube.com/watch?v='+esc(s&&s.vid)+'" target="_blank" rel="noopener" style="color:var(--ac)">YouTube\'da aç</a>';setPP(false);return}$("ba").textContent="Oynatma hatası ("+c+"), sonrakine geçiliyor…";setTimeout(function(){step(1)},1500)}
- }});
-}
-function startTimer(){
- clearInterval(ytTimer);
- ytTimer=setInterval(function(){if(yt&&ytReady&&items[idx]&&items[idx].type==="yt"){try{ui(yt.getCurrentTime(),yt.getDuration())}catch(e){}}},500);
-}
+        function openModal() {
+            requestModal.classList.remove('opacity-0', 'pointer-events-none');
+            modalCard.classList.remove('scale-95');
+            modalCard.classList.add('scale-100');
+        }
 
-/* ayarlar */
-$("gear").onclick=function(){$("key").value=key;$("set").style.display="flex"};
-$("cx").onclick=function(){$("set").style.display="none"};
-$("sv").onclick=function(){key=$("key").value.trim();store.set("ytkey",key);$("set").style.display="none";if(!key){$("yt").style.display="none"}msg(key?"YouTube modu açık. Tam şarkılar için arama yap.":"Önizleme modu açık. Bir şarkı ara.")};
+        function closeModal() {
+            requestModal.classList.add('opacity-0', 'pointer-events-none');
+            modalCard.classList.remove('scale-100');
+            modalCard.classList.add('scale-95');
+        }
 
-/* açılışta ilk tür */
-$("chips").children[1].click();
-})();
-</script>
+        function handleRequestSubmit(e) {
+            e.preventDefault();
+            closeModal();
+            showToast("İstek parçanız stüdyomuza başarıyla iletildi!");
+            e.target.reset();
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            showToast("Mesajınız alındı. En kısa sürede dönüş yapacağız.");
+            e.target.reset();
+        }
+
+        // Toast Notification Display
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.innerText = msg;
+            toast.classList.remove('translate-x-full');
+
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+            }, 4000);
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
 </body>
 </html>
